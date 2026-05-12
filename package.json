@@ -1,0 +1,11 @@
+{
+  "name": "correio-do-amor",
+  "version": "1.0.0",
+  "description": "Correio do Amor — Juninas do Rio",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "setup": "mkdir -p database && npm run install:all && echo '✅ Setup concluído! Rode: npm run dev:backend e npm run dev:frontend'"
+  }
+}
