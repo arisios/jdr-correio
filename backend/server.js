@@ -36,7 +36,13 @@ app.use(express.json({ limit: '1mb' }));
 // Rate limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: 300,
+  message: { error: 'Muitas requisições. Tente novamente em 15 minutos.' }
+});
+
+const adminLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 500,
   message: { error: 'Muitas requisições. Tente novamente em 15 minutos.' }
 });
 
@@ -47,6 +53,9 @@ const authLimiter = rateLimit({
 });
 
 app.use('/api', limiter);
+app.use('/api/messages/all', adminLimiter);
+app.use('/api/messages/stats', adminLimiter);
+app.use('/api/messages/:id/status', adminLimiter);
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 
