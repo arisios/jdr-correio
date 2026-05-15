@@ -5,6 +5,7 @@ import api from '../utils/api';
 import Bandeirinhas from '../components/Bandeirinhas';
 import StatusBadge from '../components/StatusBadge';
 import LoadingSpinner from '../components/LoadingSpinner';
+import WalletBadge from '../components/WalletBadge';
 
 const MAX_CONTENT = 300;
 
@@ -60,11 +61,14 @@ export default function Dashboard() {
               Olá, {(user?.name || user?.instagram || '').split(' ')[0]}! 👋
             </p>
           </div>
-          <button onClick={logout}
-            className="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors"
-            style={{ color: '#6F2DA8' }}>
-            Sair
-          </button>
+          <div className="flex items-center gap-2">
+            <WalletBadge />
+            <button onClick={logout}
+              className="text-sm font-medium px-3 py-1.5 rounded-lg transition-colors"
+              style={{ color: '#6F2DA8' }}>
+              Sair
+            </button>
+          </div>
         </div>
       </header>
 
