@@ -37,6 +37,7 @@ export default function Dashboard() {
     try {
       await api.post('/messages', form);
       toast.success('Mensagem enviada! 💌');
+      toast('🪙 Moedas adicionadas à sua carteira!', { icon: '🪙', duration: 3000 });
       setForm({ recipient: '', content: '' });
       fetchMessages();
       setTab('history');
