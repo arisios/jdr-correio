@@ -1,6 +1,7 @@
 const express = require('express');
 const { getDb } = require('../database/db');
 const { authMiddleware, adminMiddleware } = require('../middleware/auth');
+const { emitirMoedas } = require('../../../../../shared/wallet-emit');
 
 const router = express.Router();
 
@@ -35,6 +36,7 @@ router.post('/', authMiddleware, (req, res) => {
   const result = db.prepare('INSERT INTO messages (user_id, recipient, content) VALUES (?, ?, ?)').run(req.user.id, recipient.trim(), content.trim());
 
   const message = db.prepare('SELECT * FROM messages WHERE id = ?').get(result.lastInsertRowid);
+  emitirMoedas(req.user.id, 'mensagem');
   res.status(201).json({ message });
 });
 
